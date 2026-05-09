@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <h1 class="title">📊 Fraud Detection Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>AUC-ROC</h3>
+            <p>{{ stats.auc_roc }}</p>
+            <span>Performance globale du modèle</span>
+        </div>
+
+        <div class="card">
+            <h3>Precision</h3>
+            <p>{{ stats.precision }}</p>
+            <span>Fraudes correctement détectées</span>
+        </div>
+
+        <div class="card">
+            <h3>Recall</h3>
+            <p>{{ stats.recall }}</p>
+            <span>Capacité à détecter toutes les fraudes</span>
+        </div>
+
+        <div class="card">
+            <h3>F1 Score</h3>
+            <p>{{ stats.f1_score }}</p>
+            <span>Équilibre précision / rappel</span>
+        </div>
+
+    </div>
+
+    <div class="charts">
+
+        <div class="chart-box">
+            <h2>📈 Performance Metrics</h2>
+            <canvas id="metricsChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h2>📉 Confusion Matrix</h2>
+            <canvas id="confusionChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const metricsCtx = document.getElementById('metricsChart');
+
+new Chart(metricsCtx, {
+    type: 'bar',
+    data: {
+        labels: ['AUC-ROC', 'Precision', 'Recall', 'F1 Score'],
+        datasets: [{
+            label: 'Model Performance',
+            data: [
+    Number("{{ stats.confusion_matrix[0][0] }}"),
+    Number("{{ stats.confusion_matrix[0][1] }}"),
+    Number("{{ stats.confusion_matrix[1][0] }}"),
+    Number("{{ stats.confusion_matrix[1][1] }}")
+],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 1
+            }
+        }
+    }
+});
+
+const confusionCtx = document.getElementById('confusionChart');
+
+new Chart(confusionCtx, {
+    type: 'doughnut',
+    data: {
+        labels: [
+            'True Normal',
+            'False Positive',
+            'False Negative',
+            'True Fraud'
+        ],
+        datasets: [{
+            data: [
+    Number("{{ stats.confusion_matrix[0][0] }}"),
+    Number("{{ stats.confusion_matrix[0][1] }}"),
+    Number("{{ stats.confusion_matrix[1][0] }}"),
+    Number("{{ stats.confusion_matrix[1][1] }}")
+]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+</script>
+
+<style>
+
+.dashboard{
+    padding:40px;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+    color:#1e3a8a;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card h3{
+    color:#1e3a8a;
+}
+
+.card p{
+    font-size:32px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.card span{
+    color:gray;
+    font-size:14px;
+}
+
+.charts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.chart-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+body{
+    background:#f3f4f6;
+    font-family:Arial;
+}
+
+@media(max-width:900px){
+
+.cards{
+    grid-template-columns:1fr 1fr;
+}
+
+.charts{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+{% endblock %}

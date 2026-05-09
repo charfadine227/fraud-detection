@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Historique des transactions</h2>
+
+<table border="1" width="100%" cellpadding="10">
+<tr>
+<th>ID</th>
+<th>Date</th>
+<th>Montant</th>
+<th>Résultat</th>
+<th>Probabilité</th>
+</tr>
+
+{% for h in history %}
+<tr>
+<td>{{ h.id }}</td>
+<td>{{ h.timestamp }}</td>
+<td>{{ h.amount }}</td>
+<td>{{ h.prediction }}</td>
+<td>{{ h.probability }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

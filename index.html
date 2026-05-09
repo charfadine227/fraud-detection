@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div class="hero-left">
+
+        <h1>🛡️ AI Fraud Detection</h1>
+
+        <p>
+            Système intelligent de détection des transactions frauduleuses
+            utilisant le Machine Learning et Random Forest.
+        </p>
+
+        <div class="stats-mini">
+
+            <div class="mini-card">
+                <h3>99%</h3>
+                <span>Accuracy</span>
+            </div>
+
+            <div class="mini-card">
+                <h3>0.97</h3>
+                <span>AUC-ROC</span>
+            </div>
+
+            <div class="mini-card">
+                <h3>24/7</h3>
+                <span>Monitoring</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <form action="/predict" method="POST">
+
+            <h2>🔍 Analyse Transaction</h2>
+
+            <label>Heure de transaction</label>
+            <input type="time" name="time" required>
+
+            <label>Montant</label>
+            <input type="number" step="any" name="amount" placeholder="Ex: 2500" required>
+            <label>Devise</label>
+
+            <select name="currency" required>
+
+             <option value="MAD">🇲🇦 Dirham Marocain (MAD)</option>
+
+             <option value="EUR">🇪🇺 Euro (EUR)</option>
+
+             <option value="USD">🇺🇸 Dollar (USD)</option>
+
+             <option value="XOF">🌍 Franc CFA (XOF)</option>
+
+            </select>
+            
+
+            <button type="submit" class="analyze-btn">
+                🚀 Analyser la transaction
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.hero-left h1{
+    font-size:48px;
+    color:#1e3a8a;
+    margin-bottom:20px;
+}
+
+.hero-left p{
+    font-size:18px;
+    color:#555;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.stats-mini{
+    display:flex;
+    gap:20px;
+}
+
+.mini-card{
+    background:#eff6ff;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    width:120px;
+}
+
+.mini-card h3{
+    color:#2563eb;
+    font-size:28px;
+}
+
+.mini-card span{
+    color:#666;
+    font-size:14px;
+}
+
+.hero-right form{
+    background:#f9fafb;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.hero-right h2{
+    margin-bottom:25px;
+    color:#1e3a8a;
+}
+
+.hero-right label{
+    font-weight:600;
+    color:#333;
+}
+
+.analyze-btn{
+    width:100%;
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.analyze-btn:hover{
+    background:#1e40af;
+    transform:translateY(-2px);
+}
+
+@media(max-width:1000px){
+
+.hero{
+    grid-template-columns:1fr;
+}
+
+.hero-left{
+    text-align:center;
+}
+
+.stats-mini{
+    justify-content:center;
+}
+
+}
+
+</style>
+
+{% endblock %}

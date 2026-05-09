@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="result-container">
+
+    {% if prediction == 1 %}
+
+        <div class="result-card fraud">
+
+            <div class="icon">🚨</div>
+
+            <h1>Fraude Détectée</h1>
+
+            <p>
+                Cette transaction présente un risque élevé de fraude.
+            </p>
+
+            <div class="risk high">
+                Risque Élevé
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="result-card safe">
+
+            <div class="icon">✅</div>
+
+            <h1>Transaction Sécurisée</h1>
+
+            <p>
+                Aucune activité frauduleuse détectée.
+            </p>
+
+            <div class="risk low">
+                Risque Faible
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <!-- DETAILS -->
+
+    <div class="details-card">
+
+        <h2>📊 Détails Analyse</h2>
+
+        <div class="detail-row">
+            <span>💰 Montant :</span>
+            <strong>{{ amount }} {{ currency }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>⏰ Heure :</span>
+            <strong>{{ time }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>🤖 Modèle :</span>
+            <strong>Random Forest Classifier</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>📈 Accuracy :</span>
+            <strong>99%</strong>
+        </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+
+    <div class="actions">
+
+        <a href="/" class="btn back">
+            🔙 Nouvelle Analyse
+        </a>
+
+        <a href="/stats" class="btn stats">
+            📊 Voir Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+
+.result-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.result-card{
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    animation:fadeIn 0.5s ease;
+}
+
+.result-card .icon{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.result-card h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.result-card p{
+    font-size:18px;
+}
+
+.fraud{
+    background:linear-gradient(135deg,#dc2626,#991b1b);
+}
+
+.safe{
+    background:linear-gradient(135deg,#16a34a,#166534);
+}
+
+.risk{
+    margin-top:25px;
+    display:inline-block;
+    padding:12px 25px;
+    border-radius:50px;
+    font-weight:bold;
+    font-size:16px;
+    background:rgba(255,255,255,0.2);
+}
+
+.details-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    margin-bottom:30px;
+}
+
+.details-card h2{
+    margin-bottom:25px;
+    color:#1e3a8a;
+}
+
+.detail-row{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+    font-size:17px;
+}
+
+.actions{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+}
+
+.btn{
+    padding:15px 25px;
+    border-radius:12px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.back{
+    background:#2563eb;
+}
+
+.stats{
+    background:#111827;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+@keyframes fadeIn{
+
+from{
+    opacity:0;
+    transform:translateY(20px);
+}
+
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+
+}
+
+@media(max-width:700px){
+
+.actions{
+    flex-direction:column;
+}
+
+.detail-row{
+    flex-direction:column;
+    gap:5px;
+}
+
+.result-card h1{
+    font-size:30px;
+}
+
+}
+
+</style>
+
+{% endblock %}

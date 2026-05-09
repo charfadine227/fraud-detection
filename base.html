@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection System</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f4f7fc;
+            color:#333;
+            display:flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:#111827;
+            color:white;
+            position:fixed;
+            padding:30px 20px;
+        }
+
+        .sidebar h2{
+            margin-bottom:40px;
+            text-align:center;
+            color:#60a5fa;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:15px;
+            margin-bottom:10px;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        .sidebar a:hover{
+            background:#1e3a8a;
+        }
+
+        /* MAIN */
+
+        .main{
+            margin-left:250px;
+            width:100%;
+            min-height:100vh;
+            padding:30px;
+        }
+
+        .topbar{
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:30px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .topbar h1{
+            color:#1e3a8a;
+        }
+
+        .content{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        /* BUTTON */
+
+        .btn{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:10px;
+            cursor:pointer;
+            transition:0.3s;
+            font-weight:600;
+        }
+
+        .btn:hover{
+            background:#1e40af;
+        }
+
+        /* INPUT */
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-top:10px;
+            margin-bottom:20px;
+            border:1px solid #ccc;
+            border-radius:10px;
+            font-size:15px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:900px){
+
+            .sidebar{
+                width:100%;
+                height:auto;
+                position:relative;
+            }
+
+            .main{
+                margin-left:0;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>💳 Fraud AI</h2>
+
+        <a href="/">🏠 Dashboard</a>
+        <a href="/history">📜 Historique</a>
+        <a href="/stats">📊 Statistiques</a>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Fraud Detection System</h1>
+            <button class="btn">Admin Panel</button>
+        </div>
+
+        <div class="content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+
+</body>
+</html>
